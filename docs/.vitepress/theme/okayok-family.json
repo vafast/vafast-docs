@@ -13,7 +13,8 @@
       "icon_url": null,
       "sort_order": 10,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "other"
     },
     {
       "slug": "video",
@@ -28,7 +29,8 @@
       "icon_url": null,
       "sort_order": 20,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "other"
     },
     {
       "slug": "images",
@@ -43,7 +45,8 @@
       "icon_url": null,
       "sort_order": 30,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "other"
     },
     {
       "slug": "vafast",
@@ -58,7 +61,8 @@
       "icon_url": null,
       "sort_order": 40,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "developer"
     },
     {
       "slug": "atlas",
@@ -73,7 +77,8 @@
       "icon_url": null,
       "sort_order": 50,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "developer"
     },
     {
       "slug": "okayok",
@@ -87,8 +92,9 @@
       "icon": null,
       "icon_url": null,
       "sort_order": 60,
-      "show_in_footer": true,
-      "show_in_products": false
+      "show_in_footer": false,
+      "show_in_products": false,
+      "group": null
     },
     {
       "slug": "memwork",
@@ -103,7 +109,8 @@
       "icon_url": null,
       "sort_order": 70,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "writer"
     },
     {
       "slug": "lightokay",
@@ -118,7 +125,8 @@
       "icon_url": null,
       "sort_order": 80,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "photographer"
     },
     {
       "slug": "learnokay",
@@ -133,7 +141,8 @@
       "icon_url": null,
       "sort_order": 85,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "general"
     },
     {
       "slug": "storyboard",
@@ -148,7 +157,8 @@
       "icon_url": null,
       "sort_order": 87,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "imaging"
     },
     {
       "slug": "browseokay",
@@ -163,7 +173,8 @@
       "icon_url": null,
       "sort_order": 90,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "general"
     },
     {
       "slug": "sumusic",
@@ -178,24 +189,107 @@
       "icon_url": null,
       "sort_order": 100,
       "show_in_footer": true,
-      "show_in_products": true
+      "show_in_products": true,
+      "group": "imaging"
+    },
+    {
+      "slug": "designokay",
+      "name": "Designokay",
+      "name_zh": "Designokay",
+      "url": "https://design.okayok.ai",
+      "description": "AI design canvas for designers and indie creators. In early development.",
+      "description_zh": "面向设计师和独立创作者的 AI 设计画布，早期开发中。",
+      "cta": "Open Designokay",
+      "cta_zh": "打开 Designokay",
+      "icon": "PenTool",
+      "icon_url": null,
+      "sort_order": 110,
+      "show_in_footer": true,
+      "show_in_products": true,
+      "group": "designer"
+    },
+    {
+      "slug": "shotokay",
+      "name": "Shotokay",
+      "name_zh": "Shotokay",
+      "url": "https://shot.okayok.ai",
+      "description": "Split long videos into a searchable shot library. In early development.",
+      "description_zh": "把长视频拆成可检索的镜头库，早期开发中。",
+      "cta": "Open Shotokay",
+      "cta_zh": "打开 Shotokay",
+      "icon": "Film",
+      "icon_url": null,
+      "sort_order": 120,
+      "show_in_footer": true,
+      "show_in_products": true,
+      "group": "imaging"
+    },
+    {
+      "slug": "protookay",
+      "name": "Protookay",
+      "name_zh": "Protookay",
+      "url": "https://proto.okayok.ai",
+      "description": "Product prototype design tool. In early development.",
+      "description_zh": "产品原型设计工具，早期开发中。",
+      "cta": "Open Protookay",
+      "cta_zh": "打开 Protookay",
+      "icon": "LayoutTemplate",
+      "icon_url": null,
+      "sort_order": 130,
+      "show_in_footer": true,
+      "show_in_products": true,
+      "group": "designer"
+    },
+    {
+      "slug": "slideokay",
+      "name": "Slideokay",
+      "name_zh": "Slideokay",
+      "url": "https://slide.okayok.ai",
+      "description": "AI slides and presentation tool. In early development.",
+      "description_zh": "AI 幻灯片与演示文稿工具，早期开发中。",
+      "cta": "Open Slideokay",
+      "cta_zh": "打开 Slideokay",
+      "icon": "Presentation",
+      "icon_url": null,
+      "sort_order": 140,
+      "show_in_footer": true,
+      "show_in_products": true,
+      "group": "writer"
+    },
+    {
+      "slug": "superx",
+      "name": "Genokay",
+      "name_zh": "Genokay",
+      "url": "https://gen.okayok.ai",
+      "description": "Desktop AI agent for your local files.",
+      "description_zh": "处理本地文件的桌面 AI Agent。",
+      "cta": "Open Genokay",
+      "cta_zh": "打开 Genokay",
+      "icon": "Bot",
+      "icon_url": null,
+      "sort_order": 150,
+      "show_in_footer": true,
+      "show_in_products": true,
+      "group": "general"
+    },
+    {
+      "slug": "ship",
+      "name": "Shipokay",
+      "name_zh": "Shipokay",
+      "url": "https://ship.okayok.ai",
+      "description": "TanStack Start website and Electron desktop app templates, kept in sync with Okayok products.",
+      "description_zh": "TanStack Start 网站模板和 Electron 桌面端模板，与 Okayok 产品同步更新。",
+      "cta": "Browse templates",
+      "cta_zh": "查看模板",
+      "icon": "Rocket",
+      "icon_url": null,
+      "sort_order": 160,
+      "show_in_footer": true,
+      "show_in_products": true,
+      "group": "developer"
     }
   ],
   "footerLinks": [
-    {
-      "column_key": "memwork",
-      "column_title": "Memwork",
-      "column_title_zh": "Memwork",
-      "column_order": 10,
-      "label": "Features",
-      "label_zh": "功能",
-      "url": "/#features",
-      "sort_order": 10,
-      "open_in_new_tab": false,
-      "site_slugs": [
-        "memwork"
-      ]
-    },
     {
       "column_key": "sumusic",
       "column_title": "SuMusic",
@@ -208,20 +302,6 @@
       "open_in_new_tab": false,
       "site_slugs": [
         "sumusic"
-      ]
-    },
-    {
-      "column_key": "learnokay",
-      "column_title": "LearnOkay",
-      "column_title_zh": "LearnOkay",
-      "column_order": 10,
-      "label": "Features",
-      "label_zh": "功能",
-      "url": "/#features",
-      "sort_order": 10,
-      "open_in_new_tab": false,
-      "site_slugs": [
-        "learnokay"
       ]
     },
     {
@@ -239,17 +319,213 @@
       ]
     },
     {
+      "column_key": "learnokay",
+      "column_title": "LearnOkay",
+      "column_title_zh": "LearnOkay",
+      "column_order": 10,
+      "label": "Features",
+      "label_zh": "功能",
+      "url": "/#features",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "learnokay"
+      ]
+    },
+    {
+      "column_key": "superx",
+      "column_title": "Genokay",
+      "column_title_zh": "Genokay",
+      "column_order": 10,
+      "label": "Features",
+      "label_zh": "功能",
+      "url": "/#features",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "superx"
+      ]
+    },
+    {
       "column_key": "memwork",
       "column_title": "Memwork",
       "column_title_zh": "Memwork",
       "column_order": 10,
-      "label": "Use cases",
-      "label_zh": "使用场景",
-      "url": "/#use-cases",
-      "sort_order": 20,
+      "label": "Features",
+      "label_zh": "功能",
+      "url": "/#features",
+      "sort_order": 10,
       "open_in_new_tab": false,
       "site_slugs": [
         "memwork"
+      ]
+    },
+    {
+      "column_key": "memwork",
+      "column_title": "Memwork",
+      "column_title_zh": "Memwork",
+      "column_order": 10,
+      "label": "MCP integration",
+      "label_zh": "MCP 集成",
+      "url": "/#features",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "memwork"
+      ]
+    },
+    {
+      "column_key": "slideokay",
+      "column_title": "Slideokay",
+      "column_title_zh": "Slideokay",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "slideokay"
+      ]
+    },
+    {
+      "column_key": "protookay",
+      "column_title": "Protookay",
+      "column_title_zh": "Protookay",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "protookay"
+      ]
+    },
+    {
+      "column_key": "shotokay",
+      "column_title": "Shotokay",
+      "column_title_zh": "Shotokay",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "shotokay"
+      ]
+    },
+    {
+      "column_key": "designokay",
+      "column_title": "Designokay",
+      "column_title_zh": "Designokay",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "designokay"
+      ]
+    },
+    {
+      "column_key": "ship",
+      "column_title": "Shipokay",
+      "column_title_zh": "Shipokay",
+      "column_order": 10,
+      "label": "Ship TanStack",
+      "label_zh": "Ship TanStack",
+      "url": "/templates/tanstack",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "ship"
+      ]
+    },
+    {
+      "column_key": "protookay",
+      "column_title": "Protookay",
+      "column_title_zh": "Protookay",
+      "column_order": 10,
+      "label": "Get started",
+      "label_zh": "快速上手",
+      "url": "/blog/quick-start",
+      "sort_order": 20,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "protookay"
+      ]
+    },
+    {
+      "column_key": "slideokay",
+      "column_title": "Slideokay",
+      "column_title_zh": "Slideokay",
+      "column_order": 10,
+      "label": "Get started",
+      "label_zh": "快速上手",
+      "url": "/blog/quick-start",
+      "sort_order": 20,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "slideokay"
+      ]
+    },
+    {
+      "column_key": "designokay",
+      "column_title": "Designokay",
+      "column_title_zh": "Designokay",
+      "column_order": 10,
+      "label": "Get started",
+      "label_zh": "快速上手",
+      "url": "/blog/quick-start",
+      "sort_order": 20,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "designokay"
+      ]
+    },
+    {
+      "column_key": "shotokay",
+      "column_title": "Shotokay",
+      "column_title_zh": "Shotokay",
+      "column_order": 10,
+      "label": "Get started",
+      "label_zh": "快速上手",
+      "url": "/blog/quick-start",
+      "sort_order": 20,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "shotokay"
+      ]
+    },
+    {
+      "column_key": "superx",
+      "column_title": "Genokay",
+      "column_title_zh": "Genokay",
+      "column_order": 10,
+      "label": "How it works",
+      "label_zh": "使用流程",
+      "url": "/#how-it-works",
+      "sort_order": 20,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "superx"
+      ]
+    },
+    {
+      "column_key": "learnokay",
+      "column_title": "LearnOkay",
+      "column_title_zh": "LearnOkay",
+      "column_order": 10,
+      "label": "How it works",
+      "label_zh": "使用方法",
+      "url": "/#how-it-works",
+      "sort_order": 20,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "learnokay"
       ]
     },
     {
@@ -267,31 +543,31 @@
       ]
     },
     {
-      "column_key": "learnokay",
-      "column_title": "LearnOkay",
-      "column_title_zh": "LearnOkay",
+      "column_key": "ship",
+      "column_title": "Shipokay",
+      "column_title_zh": "Shipokay",
       "column_order": 10,
-      "label": "How it works",
-      "label_zh": "使用方法",
-      "url": "/#how-it-works",
+      "label": "Ship Electron",
+      "label_zh": "Ship Electron",
+      "url": "/templates/electron",
       "sort_order": 20,
       "open_in_new_tab": false,
       "site_slugs": [
-        "learnokay"
+        "ship"
       ]
     },
     {
-      "column_key": "storyboard",
-      "column_title": "Storyboard",
-      "column_title_zh": "分镜",
+      "column_key": "memwork",
+      "column_title": "Memwork",
+      "column_title_zh": "Memwork",
       "column_order": 10,
-      "label": "How it works",
-      "label_zh": "使用方法",
-      "url": "/#how-it-works",
+      "label": "Use cases",
+      "label_zh": "使用场景",
+      "url": "/#use-cases",
       "sort_order": 20,
       "open_in_new_tab": false,
       "site_slugs": [
-        "storyboard"
+        "memwork"
       ]
     },
     {
@@ -306,6 +582,62 @@
       "open_in_new_tab": false,
       "site_slugs": [
         "memwork"
+      ]
+    },
+    {
+      "column_key": "ship",
+      "column_title": "Shipokay",
+      "column_title_zh": "Shipokay",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "ship"
+      ]
+    },
+    {
+      "column_key": "learnokay",
+      "column_title": "LearnOkay",
+      "column_title_zh": "LearnOkay",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "learnokay"
+      ]
+    },
+    {
+      "column_key": "storyboard",
+      "column_title": "Storyboard",
+      "column_title_zh": "分镜",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "storyboard"
+      ]
+    },
+    {
+      "column_key": "superx",
+      "column_title": "Genokay",
+      "column_title_zh": "Genokay",
+      "column_order": 10,
+      "label": "Pricing",
+      "label_zh": "价格",
+      "url": "/pricing",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "superx"
       ]
     },
     {
@@ -323,34 +655,6 @@
       ]
     },
     {
-      "column_key": "learnokay",
-      "column_title": "LearnOkay",
-      "column_title_zh": "LearnOkay",
-      "column_order": 10,
-      "label": "Pricing",
-      "label_zh": "价格",
-      "url": "/pricing",
-      "sort_order": 30,
-      "open_in_new_tab": false,
-      "site_slugs": [
-        "learnokay"
-      ]
-    },
-    {
-      "column_key": "storyboard",
-      "column_title": "Storyboard",
-      "column_title_zh": "分镜",
-      "column_order": 10,
-      "label": "Pricing",
-      "label_zh": "价格",
-      "url": "/pricing",
-      "sort_order": 30,
-      "open_in_new_tab": false,
-      "site_slugs": [
-        "storyboard"
-      ]
-    },
-    {
       "column_key": "memwork",
       "column_title": "Memwork",
       "column_title_zh": "Memwork",
@@ -362,6 +666,104 @@
       "open_in_new_tab": false,
       "site_slugs": [
         "memwork"
+      ]
+    },
+    {
+      "column_key": "protookay",
+      "column_title": "Protookay",
+      "column_title_zh": "Protookay",
+      "column_order": 10,
+      "label": "FAQ",
+      "label_zh": "常见问题",
+      "url": "/#faq",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "protookay"
+      ]
+    },
+    {
+      "column_key": "learnokay",
+      "column_title": "LearnOkay",
+      "column_title_zh": "LearnOkay",
+      "column_order": 10,
+      "label": "FAQ",
+      "label_zh": "常见问题",
+      "url": "/#faq",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "learnokay"
+      ]
+    },
+    {
+      "column_key": "storyboard",
+      "column_title": "Storyboard",
+      "column_title_zh": "分镜",
+      "column_order": 10,
+      "label": "FAQ",
+      "label_zh": "常见问题",
+      "url": "/#faq",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "storyboard"
+      ]
+    },
+    {
+      "column_key": "shotokay",
+      "column_title": "Shotokay",
+      "column_title_zh": "Shotokay",
+      "column_order": 10,
+      "label": "FAQ",
+      "label_zh": "常见问题",
+      "url": "/#faq",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "shotokay"
+      ]
+    },
+    {
+      "column_key": "designokay",
+      "column_title": "Designokay",
+      "column_title_zh": "Designokay",
+      "column_order": 10,
+      "label": "FAQ",
+      "label_zh": "常见问题",
+      "url": "/#faq",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "designokay"
+      ]
+    },
+    {
+      "column_key": "slideokay",
+      "column_title": "Slideokay",
+      "column_title_zh": "Slideokay",
+      "column_order": 10,
+      "label": "FAQ",
+      "label_zh": "常见问题",
+      "url": "/#faq",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "slideokay"
+      ]
+    },
+    {
+      "column_key": "superx",
+      "column_title": "Genokay",
+      "column_title_zh": "Genokay",
+      "column_order": 10,
+      "label": "FAQ",
+      "label_zh": "常见问题",
+      "url": "/#faq",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "superx"
       ]
     },
     {
@@ -379,51 +781,37 @@
       ]
     },
     {
-      "column_key": "learnokay",
-      "column_title": "LearnOkay",
-      "column_title_zh": "LearnOkay",
-      "column_order": 10,
-      "label": "FAQ",
-      "label_zh": "常见问题",
-      "url": "/#faq",
-      "sort_order": 40,
-      "open_in_new_tab": false,
-      "site_slugs": [
-        "learnokay"
-      ]
-    },
-    {
-      "column_key": "storyboard",
-      "column_title": "Storyboard",
-      "column_title_zh": "分镜",
-      "column_order": 10,
-      "label": "FAQ",
-      "label_zh": "常见问题",
-      "url": "/#faq",
-      "sort_order": 40,
-      "open_in_new_tab": false,
-      "site_slugs": [
-        "storyboard"
-      ]
-    },
-    {
-      "column_key": "resources",
-      "column_title": "Resources",
-      "column_title_zh": "资源",
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
       "column_order": 20,
-      "label": "MCP integration",
-      "label_zh": "MCP 集成",
-      "url": "/#features",
+      "label": "Docs",
+      "label_zh": "文档",
+      "url": "/docs",
       "sort_order": 10,
       "open_in_new_tab": false,
       "site_slugs": [
-        "memwork"
+        "ship"
       ]
     },
     {
-      "column_key": "resources",
-      "column_title": "Resources",
-      "column_title_zh": "资源",
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
+      "column_order": 20,
+      "label": "Quick start",
+      "label_zh": "快速开始",
+      "url": "/blog/quick-start",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "superx"
+      ]
+    },
+    {
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
       "column_order": 20,
       "label": "User guide",
       "label_zh": "使用指南",
@@ -435,9 +823,9 @@
       ]
     },
     {
-      "column_key": "resources",
-      "column_title": "Resources",
-      "column_title_zh": "资源",
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
       "column_order": 20,
       "label": "Blog",
       "label_zh": "博客",
@@ -445,12 +833,87 @@
       "sort_order": 20,
       "open_in_new_tab": false,
       "site_slugs": [
-        "okayok",
+        "designokay",
         "images",
-        "memwork",
-        "sumusic",
         "learnokay",
-        "storyboard"
+        "memwork",
+        "okayok",
+        "protookay",
+        "shotokay",
+        "slideokay",
+        "storyboard",
+        "sumusic",
+        "superx"
+      ]
+    },
+    {
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
+      "column_order": 20,
+      "label": "Changelog",
+      "label_zh": "更新日志",
+      "url": "/changelog",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "protookay"
+      ]
+    },
+    {
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
+      "column_order": 20,
+      "label": "Changelog",
+      "label_zh": "更新日志",
+      "url": "/changelog",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "designokay"
+      ]
+    },
+    {
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
+      "column_order": 20,
+      "label": "Changelog",
+      "label_zh": "更新日志",
+      "url": "/changelog",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "shotokay"
+      ]
+    },
+    {
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
+      "column_order": 20,
+      "label": "Changelog",
+      "label_zh": "更新日志",
+      "url": "/changelog",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "slideokay"
+      ]
+    },
+    {
+      "column_key": "learn",
+      "column_title": "Learn",
+      "column_title_zh": "学习",
+      "column_order": 20,
+      "label": "Changelog",
+      "label_zh": "更新日志",
+      "url": "/changelog",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "ship"
       ]
     },
     {
@@ -464,14 +927,33 @@
       "sort_order": 10,
       "open_in_new_tab": false,
       "site_slugs": [
-        "okayok",
+        "designokay",
         "images",
+        "learnokay",
+        "memwork",
+        "okayok",
+        "protookay",
+        "shotokay",
+        "slideokay",
+        "storyboard",
+        "sumusic",
         "tools",
         "video",
-        "memwork",
-        "sumusic",
-        "learnokay",
-        "storyboard"
+        "superx"
+      ]
+    },
+    {
+      "column_key": "legal",
+      "column_title": "Legal",
+      "column_title_zh": "法律信息",
+      "column_order": 30,
+      "label": "Privacy Policy",
+      "label_zh": "隐私政策",
+      "url": "/privacy-policy",
+      "sort_order": 10,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "ship"
       ]
     },
     {
@@ -485,14 +967,33 @@
       "sort_order": 20,
       "open_in_new_tab": false,
       "site_slugs": [
-        "okayok",
+        "ship"
+      ]
+    },
+    {
+      "column_key": "legal",
+      "column_title": "Legal",
+      "column_title_zh": "法律信息",
+      "column_order": 30,
+      "label": "Terms of Service",
+      "label_zh": "服务条款",
+      "url": "/terms-of-service",
+      "sort_order": 20,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "designokay",
         "images",
+        "learnokay",
+        "memwork",
+        "okayok",
+        "protookay",
+        "shotokay",
+        "slideokay",
+        "storyboard",
+        "sumusic",
         "tools",
         "video",
-        "memwork",
-        "sumusic",
-        "learnokay",
-        "storyboard"
+        "superx"
       ]
     },
     {
@@ -520,6 +1021,20 @@
       "label": "Refund Policy",
       "label_zh": "退款政策",
       "url": "/refund-policy",
+      "sort_order": 30,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "ship"
+      ]
+    },
+    {
+      "column_key": "legal",
+      "column_title": "Legal",
+      "column_title_zh": "法律信息",
+      "column_order": 30,
+      "label": "Refund Policy",
+      "label_zh": "退款政策",
+      "url": "/refund-policy",
       "sort_order": 40,
       "open_in_new_tab": false,
       "site_slugs": [
@@ -530,10 +1045,24 @@
       ]
     },
     {
-      "column_key": "legal",
-      "column_title": "Legal",
-      "column_title_zh": "法律信息",
-      "column_order": 30,
+      "column_key": "contact",
+      "column_title": "Contact",
+      "column_title_zh": "联系",
+      "column_order": 40,
+      "label": "Contact",
+      "label_zh": "联系我们",
+      "url": "/contact",
+      "sort_order": 40,
+      "open_in_new_tab": false,
+      "site_slugs": [
+        "ship"
+      ]
+    },
+    {
+      "column_key": "contact",
+      "column_title": "Contact",
+      "column_title_zh": "联系",
+      "column_order": 40,
       "label": "support@okayok.ai",
       "label_zh": "support@okayok.ai",
       "url": "mailto:support@okayok.ai",

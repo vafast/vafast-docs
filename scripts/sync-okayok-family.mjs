@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const FAMILY_URL =
   process.env.VITE_OKAYOK_FAMILY_URL ||
-  'https://designokay-production.up.railway.app/api/public/okayok-family';
+  'https://api.okayok.ai/api/public/okayok-family';
 const OUT = fileURLToPath(new URL('../docs/.vitepress/theme/okayok-family.json', import.meta.url));
 
 try {
