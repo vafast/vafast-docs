@@ -8,6 +8,8 @@ next:
 
 # Vafast Quick Start
 
+Using an existing project? See the [0.9 migration guide](/en/upgrade-0-9) for runtime selection, upload limits and proxy settings.
+
 Get a Vafast server running in a few minutes. This page covers **install → Hello → Schema → common request types → simple middleware**. For splitting CRUD into files and nested routes, follow the [Tutorial](/en/tutorial).
 
 ## Create a Project
@@ -63,6 +65,8 @@ A `tsconfig.json` you can use:
 ```
 
 ## Hello Vafast
+
+Since 0.9, the same `serve()` call uses `node:http` on Node.js and native `Bun.serve` on Bun. Run the file below with `npx tsx src/index.ts` or `bun src/index.ts`.
 
 Create `src/index.ts`:
 

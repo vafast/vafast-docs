@@ -4,7 +4,23 @@ title: 部署到生产环境 - Vafast
 
 # 部署到生产环境
 
-本页面是关于如何将 Vafast 部署到生产环境的指南。Vafast 支持 **Node.js** 和 **Bun** 两种运行时。
+Node.js 和 Bun 可以共用[启动代码](/quick-start)。使用标准 Fetch 的平台可以复用同一组路由定义。
+
+## Cloudflare Workers 和 Fetch 运行时
+
+在 Workers 中使用 Web 入口，导出请求处理函数。监听端口、上传限制和超时由平台控制。
+
+```ts
+import { Server, defineRoutes } from 'vafast/web'
+
+const app = new Server(defineRoutes([
+  { method: 'GET', path: '/items/:id', handler: ({ params }) => ({ id: params.id }) }
+]))
+
+export default { fetch: app.fetch }
+```
+
+Web 入口无需启用 Node.js 兼容模式，也不依赖动态代码生成。Deno 本地监听可使用 `Deno.serve(app.fetch)`。运行时差异见[迁移说明](/upgrade-0-9)。
 
 ## Node.js 部署
 

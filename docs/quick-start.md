@@ -8,6 +8,8 @@ next:
 
 # Vafast 快速入门
 
+已有项目请先阅读 [0.9 迁移说明](/upgrade-0-9)，核对运行时选择、上传限制和代理配置。
+
 用几分钟跑起一个 Vafast 服务。本页覆盖 **安装 → Hello → Schema → 常见请求类型 → 简单中间件**。CRUD 拆分与嵌套路由请跟 [教程](/tutorial) 做。
 
 ## 创建项目
@@ -63,6 +65,8 @@ npm install -D typescript tsx @types/node
 ```
 
 ## Hello Vafast
+
+从 0.9 开始，同一个 `serve()` 调用在 Node.js 下使用 `node:http`，在 Bun 下使用原生 `Bun.serve`。下方文件可以用 `npx tsx src/index.ts` 或 `bun src/index.ts` 启动。
 
 创建 `src/index.ts`：
 

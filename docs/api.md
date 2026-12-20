@@ -473,6 +473,8 @@ serve({
 
 ### bodyLimit
 
+从 0.9 开始，Node.js 和 Bun 适配器检查声明的长度，读取分块请求体时也会累计字节数。读取超限返回 413，请求超时会取消 `req.signal`。Workers 请在平台层配置相应限制。
+
 请求体大小限制，防止大请求 DoS 攻击。
 
 ```typescript
@@ -511,6 +513,8 @@ bodyLimit: 0,                // 不限制
 ```
 
 ### trustProxy
+
+信任列表校验的是直连地址。来源可信时，优先使用 X-Forwarded-For 第一项，其次为 X-Real-IP。公网入口应覆盖不可信的转发头，并禁止客户端绕过代理直连。无效的 IPv4 网段不会匹配，/0 会信任全部 IPv4 地址。
 
 信任代理配置，用于在反向代理（Nginx、K8s Ingress、Cloudflare）后获取真实客户端 IP。
 
@@ -568,6 +572,8 @@ serve({
 :::
 
 ### ServeResult
+
+Bun 运行时注册 `upgrade` 等底层监听器会触发 Node HTTP 适配器切换。需要从启动时就操作底层套接字时，可从 `vafast/node-server` 导入 `serve`。
 
 `serve()` 函数的返回值。
 

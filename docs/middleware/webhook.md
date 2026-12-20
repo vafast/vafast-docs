@@ -4,6 +4,8 @@ title: Webhook 中间件 - Vafast
 
 # Webhook
 
+配套更新框架和中间件时，请先阅读 [0.9 迁移说明](/upgrade-0-9)。
+
 `@vafast/webhook`：在路由上声明 `webhook`，当 handler 返回 **HTTP 2xx 且 `Content-Type` 含 `application/json`** 时，中间件在响应返回后 **异步** 向订阅方推送事件。
 
 它解决的是「业务接口成功后，如何把同一份结果可靠地通知外部系统」，而不是替代业务 API 本身。

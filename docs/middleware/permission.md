@@ -4,6 +4,8 @@ title: Permission 中间件 - Vafast
 
 # Permission
 
+配套更新框架和中间件时，请先阅读 [0.9 迁移说明](/upgrade-0-9)。
+
 `@vafast/permission`：在路由上声明 `permission`，通过角色表展开 grants，在 handler **之前**做 RBAC 校验。
 
 它解决的是「这个身份能不能调用这个接口」，而不是「这个请求是谁」（那是 [@vafast/auth-middleware](/middleware/auth-middleware) 的事）。

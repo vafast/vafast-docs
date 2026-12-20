@@ -5,6 +5,8 @@ description: 'Vafast permission middleware: declare required permissions on rout
 
 # Permission
 
+Review [0.9 upgrade notes](/en/upgrade-0-9) before upgrading the core and middleware together.
+
 `@vafast/permission`: declare `permission` on routes, expand grants via a role table, and run RBAC checks **before** the handler.
 
 It answers "may this identity call this endpoint", not "who is this request" (that's the job of [@vafast/auth-middleware](/en/middleware/auth-middleware)).

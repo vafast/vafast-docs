@@ -5,6 +5,8 @@ description: 'Vafast request logger: log method, path, status and duration for e
 
 # Request Logger
 
+Review [0.9 upgrade notes](/en/upgrade-0-9) before upgrading the core and middleware together.
+
 `@vafast/request-logger` is an HTTP **access log middleware**: it records method, path, duration and sanitized headers/body/response, ships them asynchronously to a remote service, and can also write to stdout.
 
 ::: tip How it differs from @vafast/logger

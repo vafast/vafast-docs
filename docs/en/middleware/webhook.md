@@ -5,6 +5,8 @@ description: 'Vafast webhook middleware: declare webhook events on routes, sign 
 
 # Webhook
 
+Review [0.9 upgrade notes](/en/upgrade-0-9) before upgrading the core and middleware together.
+
 `@vafast/webhook`: declare `webhook` on a route, and when the handler returns **HTTP 2xx with a `Content-Type` containing `application/json`**, the middleware pushes an event to subscribers **asynchronously** after the response is sent.
 
 It solves "how to reliably notify external systems of the same result after a business endpoint succeeds", not a replacement for the business API itself.

@@ -1,6 +1,6 @@
 {
     "name": "vafast-docs",
-    "version": "1.0.1",
+    "version": "1.0.6",
     "description": "Vafast 框架官方中文文档",
     "type": "module",
     "author": {
@@ -25,7 +25,7 @@
         "motion-v": "^1.6.1",
         "shiki": "^3.9.2",
         "tailwindcss": "^4.1.11",
-        "vafast": "^0.5.6"
+        "vafast": "^0.9.0"
     },
     "devDependencies": {
         "@nolebase/vitepress-plugin-inline-link-preview": "^2.18.1",

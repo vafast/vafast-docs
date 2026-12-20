@@ -474,6 +474,8 @@ serve({
 
 ### bodyLimit
 
+Since 0.9 the Node.js and Bun adapters check the declared length and count bytes as a chunked body is read. Reading beyond the limit produces HTTP 413. A timeout aborts `req.signal`. Configure equivalent limits at the edge for Workers.
+
 Request body size limit to prevent large-request DoS attacks.
 
 ```typescript
@@ -512,6 +514,8 @@ bodyLimit: 0,                // unlimited
 ```
 
 ### trustProxy
+
+The allowlist checks the direct peer. A trusted peer enables the first X-Forwarded-For address before X-Real-IP. Require the public entry point to replace untrusted forwarded headers and prevent direct connections. Invalid IPv4 CIDRs do not match. The /0 prefix trusts all IPv4 addresses.
 
 Trust proxy config for getting the real client IP behind a reverse proxy (Nginx, K8s Ingress, Cloudflare).
 
@@ -569,6 +573,8 @@ Enabling it while directly exposed to the internet allows IP spoofing.
 :::
 
 ### ServeResult
+
+On Bun, attaching low-level listeners such as `upgrade` can switch the server to the Node HTTP adapter. For direct socket access from startup, import `serve` from `vafast/node-server`.
 
 Return value of the `serve()` function.
 

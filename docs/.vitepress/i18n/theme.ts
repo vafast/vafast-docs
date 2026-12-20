@@ -57,6 +57,7 @@ const sidebar: Group[] = [
         items: [
             { zh: '概览', en: 'At a Glance', link: '/at-glance' },
             { zh: '快速开始', en: 'Quick Start', link: '/quick-start' },
+            { zh: '升级到 0.9', en: 'Upgrade to 0.9', link: '/upgrade-0-9' },
             { zh: '教程', en: 'Tutorial', link: '/tutorial' },
             { zh: '关键概念', en: 'Key Concepts', link: '/key-concept' }
         ]

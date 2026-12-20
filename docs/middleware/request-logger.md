@@ -4,6 +4,8 @@ title: Request Logger - Vafast
 
 # Request Logger
 
+配套更新框架和中间件时，请先阅读 [0.9 迁移说明](/upgrade-0-9)。
+
 `@vafast/request-logger` 是 HTTP **访问日志中间件**：记录方法、路径、耗时、脱敏后的 headers/body/response，异步上报远程服务，并可双写 stdout。
 
 ::: tip 与 @vafast/logger 的区别

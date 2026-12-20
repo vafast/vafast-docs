@@ -5,6 +5,8 @@ description: 'Vafast rate limit middleware: throttle requests per IP or key with
 
 # Rate Limit
 
+Review [0.9 upgrade notes](/en/upgrade-0-9) before upgrading the core and middleware together.
+
 `@vafast/rate-limit` limits request rate per client **key**. Each key may make at most `max` requests within a time window; beyond that it returns **429** and can write `RateLimit-*` / `Retry-After` response headers.
 
 ## Key Concepts (for New Users)

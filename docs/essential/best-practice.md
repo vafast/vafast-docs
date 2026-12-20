@@ -383,7 +383,7 @@ serve({
   bodyLimit: 1024 * 1024,       // 默认 1MB；上传可调大，0 = 不限制
   timeout: { requestTimeout: 30_000 },
   gracefulShutdown: true,
-  trustProxy: true,             // 反代后取真实 IP
+  trustProxy: false,            // 可信代理后方按实际入口地址配置白名单
 })
 ```
 

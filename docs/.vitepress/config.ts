@@ -22,7 +22,7 @@ const SITE_URL = 'https://vafast.okayok.ai'
 const SITE_NAME = 'Vafast 中文文档'
 const SITE_NAME_EN = 'Vafast Docs'
 const OG_IMAGE = `${SITE_URL}/assets/vafast.png`
-const VAFAST_VERSION = '0.8.5'
+const VAFAST_VERSION = '0.9.0'
 
 const description =
     'Vafast 是高性能、类型安全的 TypeScript Web 框架，支持 Node.js、Bun 与 Cloudflare Workers，提供声明式路由、自动类型推断、内置 Schema 验证和丰富的中间件生态，是 Hono、Elysia、Express 的轻量替代方案。'
@@ -213,7 +213,7 @@ export default defineConfig({
                         'en/**',
                         'public/*'
                     ],
-                    domain: 'https://vafast.dev'
+                    domain: SITE_URL
                 })
                 : undefined,
             process.env.ANALYZE === 'true' ? analyzer() : undefined

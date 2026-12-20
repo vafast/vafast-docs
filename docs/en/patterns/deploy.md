@@ -5,7 +5,23 @@ description: 'Deploy Vafast to production: Node.js and Bun servers, Docker image
 
 # Deploying to Production
 
-This page is a guide to deploying Vafast to production. Vafast supports both the **Node.js** and **Bun** runtimes.
+Node.js and Bun share the same [serve entry point](/en/quick-start). Platforms that supply a Fetch handler can reuse the same route definitions.
+
+## Cloudflare Workers and Fetch runtimes
+
+Use the Web entry point and export a request handler. The platform owns the listening socket, upload limits and timeouts.
+
+```ts
+import { Server, defineRoutes } from 'vafast/web'
+
+const app = new Server(defineRoutes([
+  { method: 'GET', path: '/items/:id', handler: ({ params }) => ({ id: params.id }) }
+]))
+
+export default { fetch: app.fetch }
+```
+
+The Web entry works without Node.js compatibility or dynamic code generation. Use `Deno.serve(app.fetch)` when listening locally with Deno. See the [migration guide](/en/upgrade-0-9) for runtime differences.
 
 ## Node.js Deployment
 

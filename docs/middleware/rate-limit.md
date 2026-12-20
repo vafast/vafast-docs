@@ -4,6 +4,8 @@ title: Rate Limit 中间件 - Vafast
 
 # Rate Limit
 
+配套更新框架和中间件时，请先阅读 [0.9 迁移说明](/upgrade-0-9)。
+
 `@vafast/rate-limit` 按客户端 **key** 限制请求频率。每个 key 在时间窗口内最多允许 `max` 次请求；超限返回 **429**，并可写入 `RateLimit-*` / `Retry-After` 响应头。
 
 ## 先搞清几个概念（给新用户）

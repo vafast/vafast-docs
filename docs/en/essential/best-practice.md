@@ -384,7 +384,7 @@ serve({
   bodyLimit: 1024 * 1024,       // default 1MB; raise it for uploads, 0 = unlimited
   timeout: { requestTimeout: 30_000 },
   gracefulShutdown: true,
-  trustProxy: true,             // get the real IP behind a reverse proxy
+  trustProxy: false,            // use an allowlist behind a trusted proxy
 })
 ```
 
