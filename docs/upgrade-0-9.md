@@ -45,42 +45,26 @@ bun add vafast@0.9.0 @vafast/request-logger@0.6.0
 
 ## 2. 判断是否需要改代码
 
-### 运行时入口
+**Node.js 和 Bun 项目都不用改 `serve()` 的写法。** 下面三项，只检查项目里用到的部分。
 
-**如果当前服务这样启动，升级前后代码相同。** 不需要安装另一个运行时，也无需改成 `Bun.serve()`。
+### 上传文件
 
-```ts
-import { serve } from 'vafast'
-import { app } from './app' // 项目里已有的 Server 实例
+`serve()` 默认允许的请求体大小仍是 1 MiB。以前有些分块上传能超过这个限制，现在超限会返回 413。
 
-serve({ port: 3000, fetch: app.fetch })
-```
+如果现有的 `bodyLimit` 已经够用，就不用改。若要允许最大 10 MiB 的请求体，在原来的 `serve()` 配置里加上 `bodyLimit: 10 * 1024 * 1024`。上传表单时，其他字段和分隔符也会占用这部分额度。
 
-Node.js 仍用 `node:http`。Bun 默认改用原生 `Bun.serve`。现有的 `Bun.serve({ fetch: app.fetch })` 也可以继续用，上传上限等监听配置由 Bun 管理。
+### 反向代理
 
-**只有在 Bun 上依赖 Node HTTP 底层接口时**，例如需要在启动时绑定 WebSocket 的 `upgrade` 监听器，才建议显式指定适配器。只改导入，后面的调用不变。
+直连服务保持默认的 `trustProxy: false` 即可。使用代理的项目需要检查哪些来源可以提供客户端 IP。
 
-```diff
-- import { serve } from 'vafast'
-+ import { serve } from 'vafast/node-server'
-```
+- 如果只有一台代理直连服务，例如 `10.0.0.5`，可设置 `trustProxy: ['10.0.0.5']`。请换成你的实际代理地址。
+- 如果配置了 `trustProxy: true`，请确认外部请求不能绕过代理，且代理会覆盖客户端传入的转发头。
+- 如果配置了 IPv4 网段，检查格式是否正确。无效网段不再生效，`0.0.0.0/0` 会信任所有 IPv4 来源。参见 [trustProxy 配置](/api#trustproxy)。
 
-设置 `headersTimeout` 或 `keepAliveTimeout` 时框架会自动选择 Node HTTP。Bun 下新增 `upgrade`、`connection` 等监听器会切换适配器，显式导入可以避免切换端口监听的短暂窗口。
-
-计划部署到 Cloudflare Workers 或 Deno 等 Web 运行时，可以使用 `vafast/web`。Workers 导出 `{ fetch: app.fetch }`，Deno 可用 `Deno.serve(app.fetch)`。详见[部署指南](/patterns/deploy)和[快速开始](/quick-start)。
-
-### 上传与代理
-
-- **允许超过 1 MiB 的请求**。`serve()` 的默认上限仍是 1 MiB。现在分块上传也按实际读取的字节数检查。如果已有 `bodyLimit` 足够大，无需调整。假设接口允许请求体最大为 10 MiB，可把启动行改成下面这样。表单上传还要计算表单字段和分隔符的大小。
-
-  ```ts
-  serve({ port: 3000, fetch: app.fetch, bodyLimit: 10 * 1024 * 1024 })
-  ```
-
-- **使用反向代理**。直连保持 `trustProxy: false`。配置为 `true` 会信任所有直连来源，需确保外部无法绕过代理，且代理会覆盖客户端传入的转发头。也可指定实际代理地址，例如只有 `10.0.0.5` 直连时用 `trustProxy: ['10.0.0.5']`。非法 IPv4 网段不再匹配，`0.0.0.0/0` 会信任全部 IPv4 来源。参见 [trustProxy 配置](/api#trustproxy)。
 ### 自定义中间件
 
-注册后再向原数组追加鉴权中间件不会生效。请在注册前组装好数组，或更新后重新注册路由。如果传给 `next()` 的字段与处理器内置字段同名，从 `ctx.locals` 读取自定义值。
+- 如果你在注册路由后才往原数组里追加鉴权中间件，请改到注册前添加，或在修改后重新注册路由。
+- 如果 `next()` 传入的字段和框架内置字段重名，请从 `ctx.locals` 读取自定义值。
 
 ## 3. 只更新项目用到的中间件 {#middleware}
 

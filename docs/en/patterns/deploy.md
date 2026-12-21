@@ -21,7 +21,7 @@ const app = new Server(defineRoutes([
 export default { fetch: app.fetch }
 ```
 
-The Web entry works without Node.js compatibility or dynamic code generation. Use `Deno.serve(app.fetch)` when listening locally with Deno. See the [migration guide](/en/upgrade-0-9) for runtime differences.
+The Web entry works without Node.js compatibility or dynamic code generation. Use `Deno.serve(app.fetch)` when listening locally with Deno.
 
 ## Node.js Deployment
 
@@ -120,6 +120,18 @@ pm2 startup
 ---
 
 ## Bun Deployment
+
+On Bun, `serve` from `vafast` uses `Bun.serve` by default. If you call `Bun.serve` directly, configure the upload limit and timeouts in Bun.
+
+### Using Node HTTP events on Bun
+
+If your service registers a WebSocket `upgrade` listener or a `connection` listener on `service.server`, you can start with Node HTTP by changing just the import.
+
+```ts
+import { serve } from 'vafast/node-server'
+```
+
+With the default import, adding one of these listeners switches the server to Node HTTP. Starting with Node HTTP avoids a brief gap while the server starts listening again on the same port. If you set `timeout.headersTimeout` or `timeout.keepAliveTimeout`, Vafast already selects Node HTTP at startup.
 
 ### Compile to a Binary
 

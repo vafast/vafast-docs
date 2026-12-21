@@ -20,7 +20,7 @@ const app = new Server(defineRoutes([
 export default { fetch: app.fetch }
 ```
 
-Web 入口无需启用 Node.js 兼容模式，也不依赖动态代码生成。Deno 本地监听可使用 `Deno.serve(app.fetch)`。运行时差异见[迁移说明](/upgrade-0-9)。
+Web 入口无需启用 Node.js 兼容模式，也不依赖动态代码生成。Deno 本地监听可使用 `Deno.serve(app.fetch)`。
 
 ## Node.js 部署
 
@@ -119,6 +119,18 @@ pm2 startup
 ---
 
 ## Bun 部署
+
+在 Bun 上，从 `vafast` 导入的 `serve` 默认使用 `Bun.serve`。如果你在代码里直接调用 `Bun.serve`，请在 Bun 的配置中设置上传上限和超时时间。
+
+### 在 Bun 上使用 Node.js 的 HTTP 事件
+
+如果你在 `service.server` 上监听 WebSocket 的 `upgrade` 事件或 TCP 的 `connection` 事件，可以只改下面这行导入，让服务从启动时就使用 Node HTTP。
+
+```ts
+import { serve } from 'vafast/node-server'
+```
+
+使用默认导入时，添加这些监听器会触发框架切换到 Node HTTP。提前指定 Node HTTP 可以避免重新监听同一端口时的短暂中断。若已设置 `timeout.headersTimeout` 或 `timeout.keepAliveTimeout`，框架启动时就会选择 Node HTTP，无需改导入。
 
 ### 编译为二进制
 

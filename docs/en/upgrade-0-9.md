@@ -45,42 +45,26 @@ The request logger may read the body before authentication. Upgrade both package
 
 ## 2. Decide whether to change code
 
-### Runtime entry points
+**Keep your existing `serve()` call on Node.js and Bun.** Check only the items below that apply to your service.
 
-**Keep this startup code unchanged.** You can use the same import on Node.js and Bun. There is no need to install a second runtime or switch to `Bun.serve()`.
+### File uploads
 
-```ts
-import { serve } from 'vafast'
-import { app } from './app' // Your existing Server instance
+The default request body limit for `serve()` is still 1 MiB. Some chunked uploads could exceed this limit in earlier versions. They now return 413.
 
-serve({ port: 3000, fetch: app.fetch })
-```
+Keep your existing `bodyLimit` if it covers your needs. To allow a total request body of up to 10 MiB, add `bodyLimit: 10 * 1024 * 1024` to your existing `serve()` options. Multipart fields and boundaries count toward that limit.
 
-Node.js still uses `node:http`. Bun now uses native `Bun.serve` by default. If you already call `Bun.serve({ fetch: app.fetch })` directly, you can keep that code. Bun manages listener settings such as the upload limit in that case.
+### Reverse proxies
 
-**If your Bun service depends on low-level Node HTTP APIs**, such as a WebSocket `upgrade` listener at startup, you can select the Node adapter explicitly. Only the import changes.
+Keep the default `trustProxy: false` for direct connections. If you use a proxy, check which peers can supply the client IP.
 
-```diff
-- import { serve } from 'vafast'
-+ import { serve } from 'vafast/node-server'
-```
+- If only one proxy connects to your service, use its address. For example, use `trustProxy: ['10.0.0.5']` if that is the proxy's address.
+- With `trustProxy: true`, make sure clients cannot bypass the proxy and the proxy overwrites client-supplied forwarding headers.
+- Check your IPv4 ranges. Invalid ranges no longer match, and `0.0.0.0/0` trusts every IPv4 address. See [trustProxy](/en/api#trustproxy).
 
-Setting `headersTimeout` or `keepAliveTimeout` selects Node HTTP automatically. Adding `upgrade` or `connection` listeners on Bun switches adapters. The explicit import avoids the brief interval while the port changes hands.
-
-You only need `vafast/web` if you plan to target a Web runtime such as Cloudflare Workers or Deno. Export `{ fetch: app.fetch }` on Workers or use `Deno.serve(app.fetch)` on Deno. See [Deployment](/en/patterns/deploy) and [Quick start](/en/quick-start).
-
-### Uploads and proxies
-
-- **Bodies over 1 MiB**. The default for `serve()` is still 1 MiB. The limit now applies to bytes read from chunked uploads too. Keep the current `bodyLimit` if it covers your needs. For a maximum total request body of 10 MiB, use the following startup line. Include multipart fields and boundaries in the total.
-
-  ```ts
-  serve({ port: 3000, fetch: app.fetch, bodyLimit: 10 * 1024 * 1024 })
-  ```
-
-- **Reverse proxies**. Keep `trustProxy: false` for direct connections. With `true`, every direct peer is trusted. Ensure the proxy cannot be bypassed and overwrites client-supplied forwarding headers. You can restrict trust to actual proxy addresses, for example `trustProxy: ['10.0.0.5']` if that is your only peer. Invalid IPv4 ranges no longer match. `0.0.0.0/0` trusts every IPv4 address. See [trustProxy](/en/api#trustproxy).
 ### Custom middleware
 
-Appending authorization middleware to the original array after registration has no effect. Build the array before registration or register the route again. Read custom values passed to `next()` from `ctx.locals` when names collide with built-in handler fields.
+- If you append authorization middleware to the original array after registering a route, add it before registration instead or register the route again after the change.
+- If a field passed to `next()` shares a name with a built-in field, read your custom value from `ctx.locals`.
 
 ## 3. Update only the middleware you use {#middleware}
 
